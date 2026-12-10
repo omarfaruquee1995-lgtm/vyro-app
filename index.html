@@ -3702,7 +3702,7 @@ html += '<tr><td style="width:60%; border-right:none;">TRANSPORTATION / CARRYING
     // ৫. TOTAL WITH VAT (ডিসকাউন্ট বা ভ্যাট থাকলে দেখাবে)
     if (hasDiscount || hasVat) {
       var totalWithVat = (s.subtotal || 0) - (s.discount || 0) + (s.vatAmount || 0);
-      html += '<tr><td colspan="2" style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; text-transform:uppercase;">TOTAL AMOUNT (WITH VAT) :</td><td style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold;">৳ ' + totalWithVat.toFixed(2) + '</td></tr>';
+      html += '<tr><td colspan="2" style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; text-transform:uppercase;">TOTAL AMOUNT (WITH VAT) :</td><td style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold;">৳ ' + (totalWithVat || 0).toFixed(2) + '</td></tr>';
     }
 
     // ৬. TRANSPORT (০ এর বেশি হলে দেখাবে)
@@ -3716,7 +3716,7 @@ html += '<tr><td style="width:60%; border-right:none;">TRANSPORTATION / CARRYING
     // যদি কোনো এক্সট্রা চার্জ (ডিসকাউন্ট/ভ্যাট/ট্রান্সপোর্ট) না থাকে, তবে এটাই মেইন টোটাল। তখন "GRAND TOTAL" লেখার দরকার নেই, শুধু "TOTAL" বা "AMOUNT" দিলেই চলে।
     var grandTotalLabel = hasExtras ? 'GRAND TOTAL AMOUNT OF BILL IN BDT (INCLUDING ALL) :' : 'TOTAL AMOUNT OF BILL IN BDT :';
 
-    html += '<tr><td colspan="2" style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; text-transform:uppercase; background:#f0f0f0;">' + grandTotalLabel + '</td><td style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; background:#f0f0f0;">৳ ' + grandTotalCalc.toFixed(2) + '</td></tr>';
+    html += '<tr><td colspan="2" style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; text-transform:uppercase; background:#f0f0f0;">' + grandTotalLabel + '</td><td style="border:1px solid #000; padding:6px; text-align:right; font-weight:bold; background:#f0f0f0;">৳b ' + Number(grandTotalCalc || 0).toFixed(2) + '</td></tr>';
 
     // ৮. ADVANCE / PAID AMOUNT (০ এর বেশি হলে দেখাবে)
     if (s.paid > 0) {
