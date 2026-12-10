@@ -3579,8 +3579,8 @@ html += '<p style="font-size:11px; color:#666; margin:2px 0 0; font-weight:400;"
       html += '<td style="text-align:center;">' + (it.brand || 'N/A') + '</td>';
       html += '<td style="text-align:center;">' + it.qty + '</td>';
       html += '<td style="text-align:center;">' + (it.unit || 'pcs') + '</td>';
-      html += '<td style="text-align:right;">৳ ' + (it.price).toFixed(2) + '</td>';
-      html += '<td style="text-align:right;">৳ ' + (it.price * it.qty).toFixed(2) + '</td>';
+     html += '<td style="text-align:right;"><b>' + Number(it.price || 0).toFixed(2) + '</td>';
+     html += '<td style="text-align:right;"><b>' + Number((it.price || 0) * (it.qty || 1)).toFixed(2) + '</td>';
       html += '</tr>';
     }
     html += '</tbody></table>';
