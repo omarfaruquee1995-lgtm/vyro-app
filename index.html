@@ -11954,7 +11954,21 @@ function getCustomerLedgerHTML(custId) {
   var customers = DB.get('customers');
   var c = null;
   for (var i = 0; i < customers.length; i++) if (customers[i].id === custId) c = customers[i];
-  if (!c) return '<div style="text-align:center; padding:20px; color:#888;">কাস্টমার পাওয়া যায়নি</div>';
+  
+  // 👇 নতুন ফিক্স: যদি কাস্টমার লিস্টে না থাকে, তবে সেলস থেকে নাম বের করবে
+  if (!c) {
+    var salesForName = DB.get('sales');
+    var foundName = 'Unknown Customer';
+    for (var sn = 0; sn < salesForName.length; sn++) {
+      if (salesForName[sn].customerId === custId && salesForName[sn].customerName) {
+        foundName = salesForName[sn].customerName;
+        break;
+      }
+    }
+    c = { id: custId, name: foundName, phone: '', address: '' };
+  }
+  // 👆 ফিক্স শেষ
+
 
   var sales = DB.get('sales').filter(function(s){ return s.customerId === custId; });
   var payments = DB.get('payments').filter(function(p){ return p.customerId === custId; });
