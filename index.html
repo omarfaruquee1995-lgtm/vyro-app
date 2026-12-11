@@ -3667,8 +3667,8 @@ html += '<tr><td style="width:60%; border-right:none;">TRANSPORTATION / CARRYING
       html += '<td style="border:1px solid #000; padding:6px;">' + it.name + '</td>';
       html += '<td style="border:1px solid #000; padding:6px; text-align:center;">' + it.qty + '</td>';
       html += '<td style="border:1px solid #000; padding:6px; text-align:center;">' + (it.unit || 'pcs') + '</td>';
-      html += '<td style="border:1px solid #000; padding:6px; text-align:right;">৳ ' + (it.price).toFixed(2) + '</td>';
-      html += '<td style="border:1px solid #000; padding:6px; text-align:right;">৳ ' + (it.price * it.qty).toFixed(2) + '</td>';
+      html += '<td style="border:1px solid #000; padding:6px; text-align:right;">৳ ' + (it.price || 0).toFixed(2) + '</td>';
+      html += '<td style="border:1px solid #000; padding:6px; text-align:right;">৳ ' + ((it.price || 0) * (it.qty || 0)).toFixed(2) + '</td>';
       html += '</tr>';
     }
     html += '</tbody></table>';
