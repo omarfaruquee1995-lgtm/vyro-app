@@ -11840,25 +11840,38 @@ window.renderLedgerPage = function(app) {
     if (customers.length === 0) customers = DB.get('customers') || [];
     if (sales.length === 0) sales = DB.get('sales') || [];
 
-    // ২. লাইভ বাকি (Due) হিসাব করা সেলস থেকে
+        // ২. লাইভ বাকি (Due) হিসাব করা সেলস থেকে (FIXED)
     var dueCustomers = [];
+    var customerDueMap = {}; // একই কাস্টমার একাধিকবার যেন না আসে
     
-    for (var i = 0; i < customers.length; i++) {
-      var c = customers[i];
-      var liveDue = 0;
+    // প্রথমে সেলস থেকে সব কাস্টমারের বাকি যোগ করা
+    for (var j = 0; j < sales.length; j++) {
+      var s = sales[j];
+      var cId = s.customerId;
       
-      // এই কাস্টমারের সব সেলস চেক করে বাকি বের করা
-      for (var j = 0; j < sales.length; j++) {
-        if (sales[j].customerId === c.id && (sales[j].due || 0) > 0) {
-          liveDue += (sales[j].due || 0);
+      // যদি কাস্টমার আইডি থাকে এবং বাকি থাকে
+      if (cId && (s.due || 0) > 0) {
+        var cName = s.customerName || 'Unknown';
+        
+        // কাস্টমার লিস্ট থেকে নাম বের করার চেষ্টা
+        for (var k = 0; k < customers.length; k++) {
+          if (customers[k].id === cId) { cName = customers[k].name; break; }
         }
-      }
-      
-      // যদি লাইভ বাকি থাকে, তবে লিস্টে যোগ করা
-      if (liveDue > 0) {
-        dueCustomers.push({ id: c.id, name: c.name, due: liveDue });
+        
+        if (!customerDueMap[cId]) {
+          customerDueMap[cId] = { id: cId, name: cName, due: 0 };
+        }
+        customerDueMap[cId].due += (s.due || 0);
       }
     }
+    
+    // ম্যাপ থেকে লিস্টে রূপান্তর করা
+    for (var key in customerDueMap) {
+      dueCustomers.push(customerDueMap[key]);
+    }
+    
+    // যাদের নাম নেই বা 'Cash' তাদের বাদ দেওয়া (ঐচ্ছিক)
+    dueCustomers = dueCustomers.filter(function(c){ return c.name !== 'Cash' && c.name !== 'Cash / Walk-in' && c.name !== 'Unknown'; });
     
     dueCustomers.sort(function(a, b) { return (b.due || 0) - (a.due || 0); });
 
